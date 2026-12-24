@@ -1,0 +1,39 @@
+name: Command line
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cli/**'
+      - .github/workflows/cli.yml
+  pull_request:
+    paths:
+      - 'cli/**'
+      - .github/workflows/cli.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '20.19'
+          cache: npm
+          cache-dependency-path: cli/package-lock.json
+      - run: npm ci
+      # The tests use the Chrome or Edge of the runner.
+      - run: npm test
+      - run: npm pack --dry-run

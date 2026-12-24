@@ -9,3 +9,7 @@ site/
 *.ifc
 *.nwc
 *.nwd
+
+# Command line package
+node_modules/
+*.tgz
