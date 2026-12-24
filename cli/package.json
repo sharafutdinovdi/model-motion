@@ -1,0 +1,42 @@
+{
+  "name": "model-motion",
+  "version": "0.1.0",
+  "description": "Turn Revit, IFC and Navisworks models into MP4 videos from the command line. The files stay on your computer.",
+  "keywords": [
+    "revit",
+    "rvt",
+    "ifc",
+    "navisworks",
+    "nwc",
+    "bim",
+    "mp4",
+    "video",
+    "turntable",
+    "cli"
+  ],
+  "homepage": "https://sharafutdinov.online/products/model-motion",
+  "bugs": "https://github.com/sharafutdinovdi/model-motion/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sharafutdinovdi/model-motion.git",
+    "directory": "cli"
+  },
+  "license": "MIT",
+  "author": "Dinar Sharafutdinov",
+  "type": "module",
+  "bin": {
+    "model-motion": "src/cli.js"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/files.test.js test/cli.test.js"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

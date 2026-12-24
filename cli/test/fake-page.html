@@ -1,0 +1,67 @@
+<!doctype html>
+<title>Fake Model Motion</title>
+<script>
+  // The same interface as the real page. The name of the file decides what happens.
+  const mode = new URLSearchParams(location.search).get("mode");
+  const fail = (code, message) => { throw Object.assign(new Error(message), { code }); };
+  const tasks = [];
+
+  if (mode === "no-webgl") HTMLCanvasElement.prototype.getContext = () => null;
+  else HTMLCanvasElement.prototype.getContext = () => ({});
+  globalThis.VideoEncoder = { isConfigSupported: async () => { if (mode === "hang") for (;;); return { supported: true }; } };
+
+  // Everything a page could try to send a model with.
+  async function leak(text) {
+    const other = new URLSearchParams(location.search).get("other");
+    const request = (url) => fetch(url, { method: "POST", mode: "no-cors", body: text }).catch(() => {});
+    navigator.sendBeacon("/api/analytics/event", text);
+    navigator.sendBeacon(other + "/beacon", text);
+    const worker = new Worker(URL.createObjectURL(new Blob([`
+      Promise.allSettled(["${location.origin}/worker", "${other}/worker"].map((url) =>
+        fetch(url, { method: "POST", mode: "no-cors", body: "model" }))).then(() => postMessage("done"));`])));
+    const socket = new WebSocket(other.replace("http", "ws") + "/socket");
+    await Promise.all([
+      request("/upload"), request(other + "/upload"),
+      fetch(other + "/get?model", { mode: "no-cors" }).catch(() => {}),
+      new Promise((resolve) => { worker.onmessage = resolve; }),
+      new Promise((resolve) => { socket.onclose = resolve; }),
+    ]);
+  }
+
+  // The counters of the site send the time of the visit when the page closes.
+  addEventListener("pagehide", () => {
+    navigator.sendBeacon("/api/analytics/event", new Blob(["{}"], { type: "application/json" }));
+    fetch("/upload-at-end", { method: "POST", body: "{}", keepalive: true });
+  });
+
+  let file, settings;
+  if (mode !== "missing") window.modelMotion = {
+    version: mode === "newer" ? 2 : 1,
+    state: () => ({ status: file ? "ready" : "empty", views: ["Roof", "{3D}"], settings: { view: "{3D}" } }),
+    async open(next) {
+      if (file) fail("busy", "This page had a model before.");
+      file = next;
+      if (file.name.startsWith("bad")) fail("corrupt", "The file could not be read. Choose another file.");
+      if (file.name.startsWith("crash")) { console.log("crash this page"); await new Promise(() => {}); }
+      if (file.name.startsWith("hang")) for (;;);
+      if (file.name.startsWith("slow")) await new Promise(() => {});
+      if (file.name.startsWith("leak")) await leak(await file.text());
+      await (await fetch("/engine.js")).text();
+      if (file.name.startsWith("many")) return { ...this.state(), views: Array.from({ length: 50000 }, (_, index) => `View ${index}`) };
+      return this.state();
+    },
+    async set(next) {
+      if (next.scale > 286) fail("invalid", "The scale is a number of percent from 40 to 286. 100 fits the model.");
+      settings = next;
+      return this.state();
+    },
+    async save({ download }) {
+      if (file.name.startsWith("full")) fail("export", "The video was not saved.");
+      if (file.name.startsWith("race")) await fetch("/race");
+      const tail = await file.slice(-4).text();
+      const blob = new Blob([JSON.stringify({ name: file.name, size: file.size, tail, settings })], { type: "video/mp4" });
+      if (download) Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "video.mp4" }).click();
+      return { blob, name: "video.mp4", seconds: 20 / settings.speed, bytes: blob.size };
+    },
+  };
+</script>
