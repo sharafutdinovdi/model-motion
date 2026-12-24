@@ -24,6 +24,7 @@ They use no cookies. They count:
 
 - page visits, with the country, the type of device, the website you came from and campaign tags in the link;
 - clicks on links and buttons, with the text of the button and the part of the page, for example **Save video** in the main part;
+- opened models by format (RVT, IFC or NWC), saved videos by motion, and errors by type, for example a file that is too large;
 - how far the page was scrolled and roughly how long it was open;
 - copying of the email address of the site.
 
@@ -32,7 +33,7 @@ The statistics keep neither the address nor the code. The daily totals are delet
 
 The website is hosted by Vercel and also uses its visit and page speed counters. Vercel describes the data in [Web Analytics](https://vercel.com/docs/analytics/privacy-policy) and [Speed Insights](https://vercel.com/docs/speed-insights/privacy-policy).
 
-None of these counters gets the file name, the view names or anything from the model.
+None of these counters gets the file name, its size, the view names or anything else from the model.
 
 ## What if I use an AI agent?
 
