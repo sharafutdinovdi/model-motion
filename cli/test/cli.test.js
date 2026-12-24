@@ -70,14 +70,14 @@ async function assertClean(expected) {
   assert.deepEqual((await readdir(temp)).filter((name) => name !== "node-compile-cache"), []);
 }
 
-test("one bad, one crashed and one hung model do not stop the others", async () => {
-  await add("a.rvt", "a.ifc", "bad.nwc", "crash.rvt", "d.rvt", "hang.ifc", "full.ifc", "z.nwc");
+test("bad and hung models do not stop the others", async () => {
+  await add("a.rvt", "a.ifc", "bad.nwc", "d.rvt", "hang.ifc", "full.ifc", "z.nwc");
   const result = await run([models, path.join(models, "none.rvt"), "--out", out, "--json", "--timeout", "8"]);
   assert.equal(result.code, 1, result.stderr);
   const all = lines(result);
   const summary = all.pop();
   assert.deepEqual(all.map(({ file, status, error }) => `${path.basename(file)} ${status} ${error?.code ?? ""}`.trim()), [
-    "a.ifc saved", "a.rvt saved", "bad.nwc failed corrupt", "crash.rvt failed page-crashed", "d.rvt saved",
+    "a.ifc saved", "a.rvt saved", "bad.nwc failed corrupt", "d.rvt saved",
     "full.ifc failed export", "hang.ifc failed timeout", "z.nwc saved", "none.rvt failed not-found",
   ]);
   for (const { error } of all) if (error) assert.ok(error.message && error.hint);
@@ -89,11 +89,22 @@ test("one bad, one crashed and one hung model do not stop the others", async () 
   });
   assert.equal(typeof elapsedSeconds, "number");
   assert.equal(summary.summary.saved, 4);
-  assert.equal(summary.summary.failed, 5);
+  assert.equal(summary.summary.failed, 4);
   assert.equal(summary.summary.exitCode, 1);
   assert.equal((await video("a.rvt.mp4")).name, "a.rvt");
   await assertClean(["a.ifc.mp4", "a.rvt.mp4", "d.mp4", "z.mp4"]);
   assert.equal(requests.filter((request) => request.endsWith("/engine.js")).length, 1, "a fresh page loads the engine again");
+});
+
+// Linux can write a core dump first, which takes seconds. The browser reports the crash after that.
+test("a crashed page does not stop the others", async () => {
+  await add("crash.rvt", "d.rvt");
+  const result = await run([models, "--out", out, "--json", "--timeout", "90"]);
+  assert.equal(result.code, 1, result.stderr);
+  const [crashed, next] = lines(result);
+  assert.equal(crashed.error?.code, "page-crashed", `after ${crashed.elapsedSeconds} s`);
+  assert.equal(next.status, "saved");
+  await assertClean(["d.mp4"]);
 });
 
 test("settings reach the page and only paths go to stdout", async () => {

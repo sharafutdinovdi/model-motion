@@ -51,5 +51,5 @@ test("a video is replaced only when asked", async (t) => {
   assert.equal(await readFile(video, "utf8"), "old");
   assert.equal(await publish(part, video, true), true);
   assert.equal(await readFile(video, "utf8"), "new");
-  await assert.rejects(exists(path.join(folder, "x".repeat(5000))), "an answer other than ENOENT is not a free name");
+  await assert.rejects(exists(path.join(folder, "a\0b")), { code: "ERR_INVALID_ARG_VALUE" }, "an answer other than ENOENT is not a free name");
 });
