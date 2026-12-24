@@ -64,3 +64,13 @@ The video is an MP4 (H.264) in 1920x1080 at 30 frames per second, on a white bac
 
 It can look like one, but it does not follow a schedule.
 Build takes the order from the levels and categories of the model. It does not read construction dates, Revit phases or a Navisworks TimeLiner.
+
+[Construction sequence without a schedule](guides/construction-sequence-animation.md) shows how to make it and when you need a 4D tool.
+
+## Guides
+
+- [Make a video of a Revit model](guides/revit-model-to-video.md)
+- [Put a rotating model into PowerPoint or LinkedIn](guides/revit-turntable-animation.md)
+- [Turn an IFC into a video](guides/ifc-to-video.md)
+- [Make a video from Navisworks files](guides/navisworks-to-video.md)
+- [Make videos of many models with an AI agent](guides/ai-agents.md)

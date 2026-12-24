@@ -32,6 +32,7 @@ theme:
     - navigation.top
     - search.suggest
     - content.action.edit
+    - content.code.copy
     - toc.follow
 
 extra_css:
@@ -56,9 +57,32 @@ markdown_extensions:
 
 plugins:
   - search
+  - llmstxt:
+      full_output: llms-full.txt
+      sections:
+        Guides:
+          - guides/revit-model-to-video.md: "Make a video of a Revit model in the browser, and when the Revit Walkthrough export is better."
+          - guides/revit-turntable-animation.md: "Make a rotating model from Revit, put it into PowerPoint in a loop or post it on LinkedIn."
+          - guides/ifc-to-video.md: "Turn an IFC2x3, IFC4 or IFC4x3 file into an MP4."
+          - guides/navisworks-to-video.md: "Make a video from an NWC, what to open instead of an NWD or NWF, and when Animator or TimeLiner is better."
+          - guides/construction-sequence-animation.md: "Make a building appear floor by floor. It is a visual effect, not a 4D schedule."
+          - guides/ai-agents.md: "Make videos of a folder of models with one command: prompt, options, JSON output, exit codes, permissions and privacy."
+        Documentation:
+          - index.md: "Three steps, motions, angle, scale, speed and the video format."
+          - files.md: "Formats, tested versions, size limits, NWD and linked models."
+          - exact-view.md: "Export a Revit view to IFC or NWC to show only its visible elements."
+          - privacy.md: "What stays on the computer and what the website counts."
+          - problems.md: "Error messages, missing elements and browser needs."
 
 nav:
   - Start: index.md
+  - Guides:
+      - Revit model to video: guides/revit-model-to-video.md
+      - Revit turntable for PowerPoint: guides/revit-turntable-animation.md
+      - IFC to video: guides/ifc-to-video.md
+      - Navisworks to video: guides/navisworks-to-video.md
+      - Construction sequence: guides/construction-sequence-animation.md
+      - Use it with an AI agent: guides/ai-agents.md
   - Files: files.md
   - Get the exact view: exact-view.md
   - Privacy: privacy.md
