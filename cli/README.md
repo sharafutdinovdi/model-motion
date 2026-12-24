@@ -45,7 +45,7 @@ npx -y model-motion <files or folders...> [options]
 | `--json` | Prints one JSON object per model and a summary |
 | `--browser <path>` | Chrome, Edge or another Chromium browser to use |
 | `--show` | Shows the browser window |
-| `--timeout <seconds>` | Longest time for one model. Default: 900 |
+| `--timeout <seconds>` | Longest time for one model. Default: 900. The start of the browser and the page has the same limit, but never more than 90 |
 | `--help`, `--version` | |
 
 From a folder it takes the `.rvt`, `.ifc` and `.nwc` files, sorted by name. Hidden files and Revit backups such as `name.0001.rvt` are left out.

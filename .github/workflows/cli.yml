@@ -34,6 +34,31 @@ jobs:
           cache: npm
           cache-dependency-path: cli/package-lock.json
       - run: npm ci
+      - name: How the browser reports a crash
+        if: runner.os == 'Linux'
+        run: |
+          cat /proc/sys/kernel/core_pattern /proc/sys/kernel/core_pipe_limit /proc/sys/kernel/yama/ptrace_scope; ulimit -c; google-chrome --version
+          cat > crash-check.mjs <<'EOF'
+          import { chromium } from "playwright-core";
+          import { execSync } from "node:child_process";
+          const sh = (c) => { try { return execSync(c, { encoding: "utf8" }); } catch (e) { return String(e.stdout); } };
+          const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+          for (const [name, args, how] of [["plain", [], "cdp"], ["again", [], "cdp"], ["url", [], "url"], ["kill", [], "KILL"], ["trap", [], "TRAP"], ["no-reporter", ["--disable-crash-reporter"], "cdp"], ["no-breakpad", ["--disable-breakpad"], "cdp"]]) {
+            const b = await chromium.launch({ channel: "chrome", chromiumSandbox: true, args });
+            const p = await (await b.newContext()).newPage(); await p.goto("data:text/html,hello");
+            const t = Date.now(); let seen = false;
+            p.on("crash", () => { seen = true; console.log(name, "crash event", Date.now() - t); });
+            p.evaluate(() => new Promise(() => {})).catch((e) => console.log(name, "evaluate", Date.now() - t, e.message.split("\n")[0]));
+            if (how === "cdp") { const s = await p.context().newCDPSession(p); s.send("Page.crash").catch((e) => console.log(name, "send", Date.now() - t, e.message.split("\n")[0])); }
+            else if (how === "url") p.goto("chrome://crash").catch((e) => console.log(name, "goto", Date.now() - t, e.message.split("\n")[0]));
+            else sh(`pkill -${how} -f -- --type=renderer`);
+            await wait(12000);
+            if (!seen) console.log(name, "NOTHING after 12 s", sh("ps -eo pid,ppid,stat,wchan:30,etimes,args | grep -E 'chrome|core|apport|crash' | grep -v grep | cut -c1-230"), sh("for p in $(pgrep -f -- --type=renderer); do echo $p; sudo cat /proc/$p/stack /proc/$p/status | head -40; done"), sh("sudo dmesg | tail -5"));
+            await Promise.race([b.close(), wait(4000)]);
+          }
+          process.exit();
+          EOF
+          node crash-check.mjs
       # The tests use the Chrome or Edge of the runner.
       - run: npm test
       - run: npm pack --dry-run

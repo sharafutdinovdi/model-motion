@@ -72,7 +72,7 @@ async function assertClean(expected) {
 
 test("bad and hung models do not stop the others", async () => {
   await add("a.rvt", "a.ifc", "bad.nwc", "d.rvt", "hang.ifc", "full.ifc", "z.nwc");
-  const result = await run([models, path.join(models, "none.rvt"), "--out", out, "--json", "--timeout", "8"]);
+  const result = await run([models, path.join(models, "none.rvt"), "--out", out, "--json", "--timeout", "25"]);
   assert.equal(result.code, 1, result.stderr);
   const all = lines(result);
   const summary = all.pop();

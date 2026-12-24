@@ -81,7 +81,7 @@ export class Studio {
     let timer;
     const late = new Promise((_, reject) => {
       timer = setTimeout(() => reject(new SetupError("start-timeout", `The browser and the page were not ready after ${this.startSeconds} seconds.`,
-        `Check the internet connection and run the command again. ${SANDBOX_HINT}`)), this.startSeconds * 1000);
+        `Check the internet connection and run the command again with --timeout ${START_SECONDS} or more. ${SANDBOX_HINT}`)), this.startSeconds * 1000);
     });
     try {
       return await Promise.race([work(), late]);
