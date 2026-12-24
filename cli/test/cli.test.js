@@ -96,7 +96,6 @@ test("bad and hung models do not stop the others", async () => {
   assert.equal(requests.filter((request) => request.endsWith("/engine.js")).length, 1, "a fresh page loads the engine again");
 });
 
-// Linux can write a core dump first, which takes seconds. The browser reports the crash after that.
 test("a crashed page does not stop the others", async () => {
   await add("crash.rvt", "d.rvt");
   const result = await run([models, "--out", out, "--json", "--timeout", "90"]);

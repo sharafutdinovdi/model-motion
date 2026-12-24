@@ -46,6 +46,7 @@ export class Studio {
   /** Opens the page and checks that this browser can make videos. */
   async start() {
     if (await isSandboxed()) throw new SetupError("sandboxed", "This command runs in a sandbox, where the browser cannot start.", SANDBOX_HINT);
+    if (process.platform === "linux") await skipCoreDumps();
     // Playwright leaves an empty profile when there is no browser, so all its folders go into one that is removed.
     this.#temp = await mkdtemp(path.join(os.tmpdir(), "mm-"));
     Object.assign(process.env, { TMPDIR: this.#temp, TEMP: this.#temp, TMP: this.#temp });
@@ -275,6 +276,17 @@ function isSandboxed() {
     execFile("/usr/bin/sandbox-exec", ["-p", "(version 1)(allow default)", "/usr/bin/true"], (error, _, stderr) => {
       resolve(!!error && /not permitted/.test(`${stderr}${error.message}`));
     });
+  });
+}
+
+/**
+ * Linux can hold a crashed page for minutes while it writes a core dump, and the crash looks like a hang until then.
+ * The browser takes this limit over from this process. Without the program prlimit the dumps stay.
+ * @returns {Promise<void>}
+ */
+function skipCoreDumps() {
+  return new Promise((resolve) => {
+    execFile("prlimit", ["--pid", String(process.pid), "--core=0:"], () => resolve());
   });
 }
 
