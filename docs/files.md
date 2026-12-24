@@ -38,7 +38,7 @@ If the tool says **The model is too large for this browser**:
 ## What about NWD and NWF?
 
 They are not supported. An NWD is a published Navisworks model, and an NWF only refers to other files.
-Open the RVT, IFC or NWC that the NWD was made from.
+Open the RVT, IFC or NWC that the NWD was made from. See [Make a video from Navisworks files](guides/navisworks-to-video.md).
 
 ## Are linked models shown?
 

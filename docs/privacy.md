@@ -34,6 +34,11 @@ The website is hosted by Vercel and also uses its visit and page speed counters.
 
 None of these counters gets the file name, the view names or anything from the model.
 
+## What if I use an AI agent?
+
+The model stays on your computer, but the agent can read the paths of the files and the names of the views.
+[Use it with an AI agent](guides/ai-agents.md#do-the-models-stay-on-my-computer) says what an agent can see.
+
 ## What about these documentation pages?
 
 They are a separate website on GitHub Pages. They load fonts from Google and the public data of the repository from GitHub.
