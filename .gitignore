@@ -1,0 +1,11 @@
+.DS_Store
+.venv/
+
+# Documentation site
+site/
+
+# Models never belong here
+*.rvt
+*.ifc
+*.nwc
+*.nwd

@@ -1,0 +1,61 @@
+name: Bug report
+description: A file does not open, elements are missing or the video is wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > **Do not attach a client model, a link to one or a picture of one.** Issues are public, and everybody can download what is in them.
+        > Remove project, client and file names from the text and from screenshots.
+  - type: dropdown
+    id: format
+    attributes:
+      label: File format
+      options:
+        - RVT
+        - IFC
+        - NWC
+        - No file was open
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: File size
+      placeholder: 120 MB
+    validations:
+      required: true
+  - type: input
+    id: program
+    attributes:
+      label: Program and version that made the file
+      description: For an IFC, add the IFC version if you know it.
+      placeholder: Revit 2026, or Navisworks exporter for Revit 2025
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, its version and operating system
+      placeholder: Chrome 140 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: Write what you did, what you saw and what you expected. Copy the message of the tool if there was one.
+      placeholder: |
+        1. I opened ...
+        2. I chose ...
+        3. I saw ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send
+      options:
+        - label: This report has no client model, no link to one and no project or client names.
+          required: true

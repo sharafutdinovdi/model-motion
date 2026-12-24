@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problems and what to do
+    url: https://sharafutdinovdi.github.io/model-motion/problems/
+    about: Messages of the tool, missing elements, large models and browser needs.

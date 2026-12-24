@@ -1,0 +1,22 @@
+name: Idea
+description: Suggest something that Model Motion could do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What do you want to do?
+      description: Describe the task, for example the presentation or the message that the video is for.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Model Motion do?
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now?
+      description: Issues are public. Do not attach a client model or name a client.

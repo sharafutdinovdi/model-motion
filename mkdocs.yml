@@ -1,0 +1,65 @@
+site_name: Model Motion
+site_description: Turn a Revit, IFC or Navisworks model into a short MP4 video in the browser.
+copyright: Autodesk, Revit and Navisworks are registered trademarks or trademarks of Autodesk, Inc., and/or its subsidiaries and/or affiliates in the USA and/or other countries. Model Motion is an independent project and is not affiliated with or endorsed by Autodesk.
+site_url: https://sharafutdinovdi.github.io/model-motion/
+repo_url: https://github.com/sharafutdinovdi/model-motion
+repo_name: sharafutdinovdi/model-motion
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/logo-dark.svg
+  favicon: assets/favicon.svg
+  palette:
+    - media: '(prefers-color-scheme: light)'
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: '(prefers-color-scheme: dark)'
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.top
+    - search.suggest
+    - content.action.edit
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+exclude_docs: |
+  requirements.txt
+  requirements.in
+  assets/social-card.html
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+
+nav:
+  - Start: index.md
+  - Files: files.md
+  - Get the exact view: exact-view.md
+  - Privacy: privacy.md
+  - Problems: problems.md

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Model Motion</title>
+  <polygon points="32,3 58,16.5 32,30 6,16.5" fill="#3CC7D4"/>
+  <polygon points="6,16.5 32,30 32,61 6,47.5" fill="#368EF5"/>
+  <polygon points="58,16.5 32,30 32,61 58,47.5" fill="#081C38"/>
+  <polygon points="24,22 47,35 24,48" fill="#FFFFFF"/>
+</svg>
