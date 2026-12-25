@@ -27,7 +27,9 @@ const EXPORT_AGAIN = "Export the 3D view to IFC in the program that made the fil
 /** What to do about the error codes of the page. @type {Record<string, string>} */
 const PAGE_HINTS = {
   "unsupported-version": `Save the model in a newer version. If that is not possible: ${EXPORT_AGAIN}`,
-  corrupt: "The file may be damaged, not copied completely, or not an RVT, IFC or NWC. Copy or export it again, then run the command again.",
+  "not-a-model": "The content is not an RVT, IFC or NWC, whatever the file is called. Use the model itself, or export it to IFC.",
+  unreadable: "Check that the file still exists and can be read. If it is in a cloud folder, download it to this computer first.",
+  corrupt: "The file is damaged or was not copied completely. Copy or export it again, then run the command again.",
   "no-geometry": "The file has no visible 3D geometry, for example only drawings or links. Use the linked file itself, or export a 3D view that has elements in it.",
   "out-of-memory": "RVT and IFC can have up to 1 GB, NWC up to 200 MB. Close other programs and try again, or export a smaller part of the model to IFC or NWC.",
   unavailable: "A part of the site did not load. Check the connection and run the command again.",
