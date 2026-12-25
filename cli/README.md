@@ -61,7 +61,7 @@ With `--json`, stdout has one object per model:
 
 ```json
 {"file":"/work/models/tower.rvt","status":"saved","video":"/work/videos/tower.mp4","view":"{3D}","seconds":20,"bytes":8123456,"views":["{3D}","Roof"],"elapsedSeconds":14.2}
-{"file":"/work/models/old.rvt","status":"failed","elapsedSeconds":0.4,"error":{"code":"corrupt","message":"The file could not be read.","hint":"The file may be damaged, not copied completely, or not an RVT, IFC or NWC. Copy or export it again, then run the command again."}}
+{"file":"/work/models/old.rvt","status":"failed","elapsedSeconds":0.4,"error":{"code":"corrupt","message":"The file is damaged or incomplete.","hint":"The file is damaged or was not copied completely. Copy or export it again, then run the command again."}}
 ```
 
 - `status` is `saved`, `skipped` (the video exists), `failed` or, with `--list-views`, `listed`.
