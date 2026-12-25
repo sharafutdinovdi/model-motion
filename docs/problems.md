@@ -13,10 +13,12 @@ If an RVT does not open or looks wrong, export the 3D view from Revit to IFC and
 | Message | What to do |
 | --- | --- |
 | This file version is not supported | Compare it with the [tested versions](files.md). Export the view to IFC. |
-| The file could not be read | The file may be damaged, not copied completely or in another format. Export or copy it again. |
+| This is not a Revit, IFC or Navisworks model | The content is another format, whatever the file is called. Choose an RVT, IFC or NWC. |
+| The browser could not read the file from the disk | The file may be in a cloud folder and not on this computer. Download it first, then open it again. |
+| The file is damaged or incomplete | It may not have been copied or downloaded completely. Export or copy it again. |
 | There is nothing to show in this file | The file has no visible 3D geometry, for example only drawings or only links. Open the linked file itself, or export a 3D view that has elements in it. |
 | The model is too large for this browser | Close other tabs. If it does not help, [open a smaller part](files.md#my-file-is-large). An RVT or IFC over 1 GB and an NWC over 200 MB are always refused. |
-| The file could not be opened | Try once more, then export the view to IFC. |
+| Model Motion could not open this file | The file itself may be fine. Export the view to IFC and open that file. You can also [report the problem](https://github.com/sharafutdinovdi/model-motion/issues/new/choose) without attaching the model. |
 | This format is not available right now | Check the connection and reload the page. |
 
 ## Elements are missing
